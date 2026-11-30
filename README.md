@@ -9,12 +9,17 @@ my personal site, to share my files and enjoy my site.
 > Old: [yjl214/baiyangw.site in GitHub](https://github.com/yjl214/baiyangw.site)
 
 will do:
-s
+
 [x] readme
+
 [ ] main .py
+
 [ ] first template .html
+
 [ ] first static .css
+
 [ ] the whole old website
+
 [ ] my friend's novel [yjl214/backschool](https://github.com/yjl214/backschool)
 
 ---
