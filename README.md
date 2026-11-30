@@ -10,17 +10,12 @@ my personal site, to share my files and enjoy my site.
 
 will do:
 
-[x] readme
-
-[ ] main .py
-
-[ ] first template .html
-
-[ ] first static .css
-
-[ ] the whole old website
-
-[ ] my friend's novel [yjl214/backschool](https://github.com/yjl214/backschool)
+- [x] readme
+- [ ] main .py
+- [ ] first template .html
+- [ ] first static .css
+- [ ] the whole old website
+- [ ] my friend's novel [yjl214/backschool](https://github.com/yjl214/backschool)
 
 ---
 
