@@ -1,0 +1,61 @@
+body {
+    background: url("../images/bg.png") no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    font-family: "Noto Sans SC", sans-serif;
+}
+.text {
+    color: #fff;
+    text-shadow: 1px 1px 4px #000;
+}
+.main-card {
+    max-width: 700px;
+    margin: 48px auto 0 auto;
+    background: rgba(255,255,255,0.10);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    padding: 32px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+h1.text {
+    text-align: center;
+    margin-top: 0;
+}
+.main-desc {
+    text-align: center;
+    color: #fff;
+    text-shadow: 1px 1px 4px #000;
+    margin-bottom: 24px;
+}
+.main-btn {
+    width: 100%;
+    background: #fff;
+    color: #222;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 0;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, color 0.2s;
+    text-align: center;
+    font-weight: 500;
+    display: block;
+}
+.main-btn:hover {
+    background: #111;
+    color: #fff;
+}
+@media (max-width: 800px) {
+    .main-card {
+        max-width: 98vw;
+        padding: 16px 2vw;
+    }
+    .main-btn {
+        font-size: 1rem;
+        padding: 12px 0;
+    }
+}
