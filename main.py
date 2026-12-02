@@ -5,7 +5,36 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return render_template('home.html')
+    title = '白杨的网站'
+    main_desc = '欢迎来到白杨的网站！'
+    footer_desc = '本页面和上述软件没有任何关系，也与Minecraft无关'
+    buttons = [
+        {'text': "下载Minecraft启动器", "cls": "mcld"},
+        {'text': "KILL极域", "cls": "killjiyu"},
+        {'text': "醒孟的生平", "cls": "xingmengrip"},
+        {'text': "网站文件下载", "cls": "files"},
+        {'text': "小天才文件下载", "cls": "xtcfiles"},
+        {'text': "小天才打不开上面点我", "cls": "webview"},
+        {'text': "我的GitHub主页", "cls": "github"},
+        {'text': "我的B站主页", "cls": "bilibili"},
+    ]
+    links = {
+		'bilibili': 'https://space.bilibili.com/3546377382529470',
+		'github': 'https://github.com/yjl214',
+		'xingmengrip': './xingmeng-R.I.P/',
+		'killjiyu': './kill-jiyu/',
+		'mcld': './mc-launcher-download/',
+		'xtcfiles': 'https://pan.huang1111.cn/s/PazRXfm',
+		'webview': 'https://yjl214.lanzn.com/iXdUw4bmdwdg',
+		'h1': 'https://baiyangw.qzz.io/',
+		'files': 'https://pan.huang1111.cn/s/j6dwnHy'
+	}
+    return render_template('menu.html',
+                           title=title, 
+                           main_desc=main_desc, 
+                           footer_desc=footer_desc, 
+                           buttons=buttons,
+                           links_in=links)
 
 @app.route('/kill-jiyu', strict_slashes=False)
 def kill_jiyu():
@@ -24,7 +53,7 @@ def kill_jiyu():
 			'jys': r'https://gitee.com/gscceo/download/releases/download/v4.5.2/Astrum%20For%20Online%20Classroom%204.5.2.exe',
 			'back': '../'
 	    }
-    return render_template('second_menu.html', 
+    return render_template('menu.html', 
                            title=title, 
                            main_desc=main_desc, 
                            footer_desc=footer_desc, 
@@ -50,7 +79,7 @@ def mc_launcher_download():
 		'laiuncherx': 'https://www.mczwlt.net/resource/1gg07pi2',
 		'back': '../'
         }
-    return render_template('second_menu.html', 
+    return render_template('menu.html', 
                            title=title, 
                            main_desc=main_desc, 
                            footer_desc=footer_desc, 
@@ -64,7 +93,7 @@ def xingmeng_rip():
     footer_desc = '本页面只是一个玩笑'
     buttons = [{'text': "返回主页", "cls": "back"}]
     links = {'back': '../'}
-    return render_template('second_menu.html', 
+    return render_template('menu.html', 
                            title=title, 
                            main_desc=main_desc, 
                            footer_desc=footer_desc, 
