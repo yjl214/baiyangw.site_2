@@ -1,7 +1,8 @@
-from flask import Flask, redirect, render_template
-import os
+from flask import Flask, jsonify, render_template
+import os, time
 
 app = Flask(__name__)
+START_TIME = time.time()
 
 @app.route('/')
 def home():
@@ -100,6 +101,13 @@ def xingmeng_rip():
                            buttons=buttons, 
                            links_in=links)
 
+@app.route('/health', methods=['GET', 'HEAD'])
+def health():
+    return jsonify({
+        "status": "ok",
+        "uptime_seconds": int(time.time() - START_TIME)
+    }), 200
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8080))
-    app.run(host='0.0.0.0', port=port)
+    app.run(host='0.0.0.0', port=port, threaded=True)
