@@ -103,7 +103,7 @@ def xingmeng_rip():
 
 @app.route('/sitemap.xml')
 @app.route('/robots.txt')
-@app.route('faec5a3f81c341e8b3a79bd7adc03d87.txt')
+@app.route('/faec5a3f81c341e8b3a79bd7adc03d87.txt')
 def static_from_root():
     return send_from_directory(app.static_folder, request.path[1:])
 
