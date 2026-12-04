@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, send_from_directory, request
 import os, time
 
 app = Flask(__name__)
@@ -100,6 +100,12 @@ def xingmeng_rip():
                            footer_desc=footer_desc, 
                            buttons=buttons, 
                            links_in=links)
+
+@app.route('/sitemap.xml')
+@app.route('/robots.txt')
+@app.route('faec5a3f81c341e8b3a79bd7adc03d87.txt')
+def static_from_root():
+    return send_from_directory(app.static_folder, request.path[1:])
 
 @app.route('/health', methods=['GET', 'HEAD'])
 def health():
