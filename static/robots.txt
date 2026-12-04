@@ -2,6 +2,5 @@
 # robots.txt for https://baiyangw.qzz.io/ and https://baiyangw.orkestr.run/
 Disallow:https://baiyangw.qzz.io/sitemap.xml
 Disallow:https://baiyangw.orkestr.run/sitemap.xml
-Disallow:/*
 User-agent: *
 Disallow:
