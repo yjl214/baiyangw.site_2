@@ -6,8 +6,8 @@ START_TIME = time.time()
 
 @app.route('/')
 def home():
-    title = '白杨的网站'
-    main_desc = '欢迎来到白杨的网站！'
+    title = '白杨的小站，提供各种资源下载和一些信息'
+    main_desc = '欢迎来到白杨的小站！这里是白杨的个人主页，提供各种资源下载和一些信息。'
     footer_desc = '本页面和上述软件没有任何关系，也与Minecraft无关'
     buttons = [
         {'text': "下载Minecraft启动器", "cls": "mcld"},
