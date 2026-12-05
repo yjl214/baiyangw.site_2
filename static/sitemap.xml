@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <url>
-       <loc>https://baiyangw.qzz.io/</loc>
-       <lastmod>2026-12-04T13:13:01+00:00</lastmod>
-       <priority>1.0000</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://baiyangw.qzz.io/</loc>
+        <lastmod>2026-12-05</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://baiyangw.qzz.io/kill-jiyu</loc>
+        <lastmod>2026-12-05</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://baiyangw.qzz.io/mc-launcher-download</loc>
+        <lastmod>2026-12-05</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://baiyangw.qzz.io/xingmeng-R.I.P</loc>
+        <lastmod>2026-12-05</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
 </urlset>

@@ -20,16 +20,16 @@ def home():
         {'text': "我的B站主页", "cls": "bilibili"},
     ]
     links = {
-		'bilibili': 'https://space.bilibili.com/3546377382529470',
-		'github': 'https://github.com/yjl214',
-		'xingmengrip': './xingmeng-R.I.P/',
-		'killjiyu': './kill-jiyu/',
-		'mcld': './mc-launcher-download/',
-		'xtcfiles': 'https://pan.huang1111.cn/s/PazRXfm',
-		'webview': 'https://yjl214.lanzn.com/iXdUw4bmdwdg',
-		'h1': 'https://baiyangw.qzz.io/',
-		'files': 'https://pan.huang1111.cn/s/j6dwnHy'
-	}
+        'bilibili': 'https://space.bilibili.com/3546377382529470',
+        'github': 'https://github.com/yjl214',
+        'xingmengrip': './xingmeng-R.I.P/',
+        'killjiyu': './kill-jiyu/',
+        'mcld': './mc-launcher-download/',
+        'xtcfiles': 'https://pan.huang1111.cn/s/PazRXfm',
+        'webview': 'https://yjl214.lanzn.com/iXdUw4bmdwdg',
+        'h1': 'https://baiyangw.qzz.io/',
+        'files': 'https://pan.huang1111.cn/s/j6dwnHy'
+    }
     return render_template('menu.html',
                            title=title, 
                            main_desc=main_desc, 
@@ -49,11 +49,11 @@ def kill_jiyu():
         {"text": "返回主页", "cls": "back"},
         ]
     links = {
-			'tra': 'https://github.com/imengyu/JiYuTrainer/releases/download/latest/JiYuTrainer.exe',
-			'txs': 'https://wwiy.lanzouj.com/iZwTm1c819zc',
-			'jys': r'https://gitee.com/gscceo/download/releases/download/v4.5.2/Astrum%20For%20Online%20Classroom%204.5.2.exe',
-			'back': '../'
-	    }
+            'tra': 'https://github.com/imengyu/JiYuTrainer/releases/download/latest/JiYuTrainer.exe',
+            'txs': 'https://wwiy.lanzouj.com/iZwTm1c819zc',
+            'jys': r'https://gitee.com/gscceo/download/releases/download/v4.5.2/Astrum%20For%20Online%20Classroom%204.5.2.exe',
+            'back': '../'
+        }
     return render_template('menu.html', 
                            title=title, 
                            main_desc=main_desc, 
@@ -74,11 +74,11 @@ def mc_launcher_download():
         {'text': "返回主页", "cls": "back"}
         ]
     links = {
-		'pcl2': 'https://www.mczwlt.net/resource/6ejd6cyq',
-		'pclce': 'https://www.mczwlt.net/resource/vtiqore4',
-		'hmcl': 'https://www.mczwlt.net/resource/xoh6u70y',
-		'laiuncherx': 'https://www.mczwlt.net/resource/1gg07pi2',
-		'back': '../'
+        'pcl2': 'https://www.mczwlt.net/resource/6ejd6cyq',
+        'pclce': 'https://www.mczwlt.net/resource/vtiqore4',
+        'hmcl': 'https://www.mczwlt.net/resource/xoh6u70y',
+        'laiuncherx': 'https://www.mczwlt.net/resource/1gg07pi2',
+        'back': '../'
         }
     return render_template('menu.html', 
                            title=title, 

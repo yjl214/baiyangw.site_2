@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="{{ main_desc }}">
-	<title>{{ title }}</title>
-	<link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
-	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ main_desc }}">
+    <title>{{ title }}</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-	<div class="main-card">
-		<h1 class="text">{{ title }}</h1>
-		<div class="main-desc">{{ main_desc }}</div>
-		{% for button in buttons %}
-		<button class="main-btn {{ button.cls }}">{{ button.text }}</button>
-		{% endfor %}
-		<p class="main-desc">{{ footer_desc }}</p>
-	</div>
-	<script>
-	  // 跳转链接映射
-		const links = {{ links_in | tojson }};
-	  document.querySelectorAll('.main-btn').forEach(btn => {
-		for (const cls of btn.classList) {
-		  if (links[cls]) {
-			btn.addEventListener('click', () => {
-			  window.location.href = links[cls];
-			});
-			break;
-		  }
-		}
-	  });
-	</script>
+    <div class="main-card">
+        <h1 class="text">{{ title }}</h1>
+        <div class="main-desc">{{ main_desc }}</div>
+        {% for button in buttons %}
+        <button class="main-btn {{ button.cls }}">{{ button.text }}</button>
+        {% endfor %}
+        <p class="main-desc">{{ footer_desc }}</p>
+    </div>
+    <script>
+      // 跳转链接映射
+        const links = {{ links_in | tojson }};
+      document.querySelectorAll('.main-btn').forEach(btn => {
+        for (const cls of btn.classList) {
+          if (links[cls]) {
+            btn.addEventListener('click', () => {
+              window.location.href = links[cls];
+            });
+            break;
+          }
+        }
+      });
+    </script>
 </body>
 </html>
