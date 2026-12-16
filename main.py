@@ -49,7 +49,7 @@ def kill_jiyu():
         {"text": "返回主页", "cls": "back"},
         ]
     links = {
-            'tra': 'https://github.com/imengyu/JiYuTrainer/releases/download/latest/JiYuTrainer.exe',
+            'tra': 'https://github.com/imengyu/JiYuTrainer/releases/download/1.7.6/JiYuTrainer.exe',
             'txs': 'https://wwiy.lanzouj.com/iZwTm1c819zc',
             'jys': r'https://gitee.com/gscceo/download/releases/download/v4.5.2/Astrum%20For%20Online%20Classroom%204.5.2.exe',
             'back': '../'
