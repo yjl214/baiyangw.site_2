@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, render_template, send_from_directory, request
-import os, time
+import os, time, requests, re
 
 app = Flask(__name__)
 START_TIME = time.time()
@@ -39,18 +39,41 @@ def home():
 
 @app.route('/kill-jiyu', strict_slashes=False)
 def kill_jiyu():
+    # 获取DzjsTrainer最新版本的下载链接
+    dzjs_repo = "yunsjxh/Dzjs-Trainer"
+    headers = {"User-Agent": "my-script", "Accept": "application/vnd.github+json"}
+    dzjs_data = requests.get(f"https://api.github.com/repos/{dzjs_repo}/releases/latest", headers=headers).json()
+    dzjs_url = next(a["browser_download_url"] for a in dzjs_data["assets"] if a["name"].endswith(".zip"))
+
+    # 获取极域反控制下载链接
+    u = ref = "https://wwiy.lanzouj.com/iZwTm1c819zc"
+    s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
+    h = s.get(u).text
+    m = re.search(r'<iframe[^>]+src="([^"]*/fn\?[^"]+)', h)
+    if m: ref = urljoin(u, m.group(1)); h = s.get(ref).text
+    r = re.search(r"action=downprocess&sign=([\w-]+)|var\s+(?:skdklds|ajaxdata)\s*=\s*'([\w-]+)'", h)
+    sign = next((x for x in r.groups() if x), None) if r else None
+    ajax = re.search(r"['\"]([^'\"]*ajaxm\.php[^'\"]*)['\"]", h)
+    j = (s.post(urljoin(ref, ajax.group(1) if ajax else "/ajaxm.php"),
+                data={"action": "downprocess", "sign": sign, "ves": 1},
+                headers={"Referer": ref, "X-Requested-With": "XMLHttpRequest"}).json()
+        if sign else {})
+    fankongzhi_link = (j["dom"] + "/file/" + j["url"]) if j.get("zt") == 1 and j.get("dom") and j.get("url") else ""
+    
     title = "KILL极域"
     main_desc = "极域破解相关工具下载，让你在信息课上自由"
     footer_desc = "本页面和上述软件没有任何关系，使用后果自负"
     buttons = [
-        {"text": "下载JiYuTrainer", "cls": "tra"},
+        {"text": "下载JiYuTrainer（已停止更新）（首推）", "cls": "tra"},
+        {"text": "下载DzjsTrainer（JiYuTrainer重制版）", "cls": "dzj"},
         {"text": "下载极域反控制", "cls": "txs"},
         {"text": "下载Astrum For Online Classroom","cls": "jys"},
         {"text": "返回主页", "cls": "back"},
         ]
     links = {
             'tra': 'https://github.com/imengyu/JiYuTrainer/releases/download/1.7.6/JiYuTrainer.exe',
-            'txs': 'https://wwiy.lanzouj.com/iZwTm1c819zc',
+            'dzj': dzjs_url,
+            'txs': fankongzhi_link,
             'jys': r'https://gitee.com/gscceo/download/releases/download/v4.5.2/Astrum%20For%20Online%20Classroom%204.5.2.exe',
             'back': '../'
         }
